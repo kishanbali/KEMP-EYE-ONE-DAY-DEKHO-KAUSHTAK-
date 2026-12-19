@@ -42,6 +42,17 @@ textarea{min-height:80px;resize:vertical}
 .tg{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--dark);color:var(--on-dark);padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}.tg.on{opacity:1}
 @media(min-width:768px){.dlb{display:none}body{padding-bottom:16px}}
 .dlb{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:2px solid var(--line);z-index:5}.dlb button{display:block;width:100%;max-width:480px;margin:auto;padding:14px;border:0;border-radius:16px;background:var(--dark);color:var(--on-dark);font-weight:700;font-size:15px}
+
+/* KEMP EYE ordinary copy/selection guard */
+body, body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
+}
+input, textarea, select, [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
 </style>
 </head>
 <body>
@@ -97,6 +108,32 @@ function startSound(k){stopSound();var s=S.filter(function(x){return x[0]==k})[0
 function PWA(){try{var ic="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#2a1a4a"/><text x="256" y="340" font-size="280" text-anchor="middle">\uD83E\uDEB7</text></svg>');var m={name:"KEMP EYE 1-DAY DEKHO KAUSHTAK",short_name:"KEMP EYE",start_url:location.href.split("#")[0],display:"standalone",background_color:"#2a1a4a",theme_color:"#2a1a4a",icons:[{src:ic,sizes:"512x512",type:"image/svg+xml",purpose:"any"}]};var l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));document.head.appendChild(l);var a=document.createElement("link");a.rel="apple-touch-icon";a.href=ic;document.head.appendChild(a);[["apple-mobile-web-app-capable","yes"],["theme-color","#2a1a4a"],["apple-mobile-web-app-title","KEMP EYE"]].forEach(function(p){var e=document.createElement("meta");e.name=p[0];e.content=p[1];document.head.appendChild(e)})}catch(e){}}
 st=load();sel=unlocked();render();try{if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js")}catch(e){}
 try{window.claude&&window.claude.use("downloads").then(function(d){if(d){CAN_DL=true;render()}})}catch(e){}
+</script>
+
+<script id="kemp-copy-guard">
+(function () {
+  function isEditable(target) {
+    return !!(target && target.closest &&
+      target.closest('input, textarea, select, [contenteditable="true"]'));
+  }
+  document.addEventListener('contextmenu', function (e) {
+    if (!isEditable(e.target)) e.preventDefault();
+  }, true);
+  ['copy', 'cut', 'dragstart', 'selectstart'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (!isEditable(e.target)) e.preventDefault();
+    }, true);
+  });
+  document.addEventListener('keydown', function (e) {
+    var key = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) &&
+        ['c', 'x', 'u', 's', 'p'].indexOf(key) !== -1 &&
+        !isEditable(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+})();
 </script>
 </body>
 </html>
